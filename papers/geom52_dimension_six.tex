@@ -1,0 +1,778 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A six-dimensional counterexample to antipodal centrality},pdfauthor={},pdfcreator={LaTeX},pdfproducer={pdfTeX}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Wh}{Wh}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\ind}{ind}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\GO}{G/O}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\id}{\operatorname{id}}
+\title{A six-dimensional counterexample to antipodal centrality\\
+in centrally symmetric polytopes}
+\author{}
+\date{December 2026\thanks{This unrefereed draft was prepared with substantial AI assistance; its mathematical arguments have not yet been independently verified by human domain experts.}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that there exists a centrally symmetric simplicial convex
+six-polytope with a combinatorial automorphism not commuting with
+the geometric antipodal involution. The proof constructs a smooth
+$S_3$-action on the standard $5$-sphere in which a reflection is the
+standard antipodal map and the subgroup of order three fixes a
+circle. The construction uses relative surgery on a disk bundle
+over a Swan complex. A comparison of relative normal invariants
+along a three-sheeted cover and a local Kervaire surgery make the
+reflection quotient the standard smooth $\RP^5$. A separate
+antipodal regularization lemma for fans converts the action into
+the required convex example. The proof is existential and gives no
+vertex coordinates.
+\end{abstract}
+
+\section{The question and the main results}\label{sec:intro}
+For a centrally symmetric convex polytope $P=-P$, reflection through
+the center induces an involution $\tau_P$ of the face lattice. The
+question of whether $\tau_P$ commutes with every combinatorial
+automorphism appears in the ICM problem catalogue as
+\texttt{1994-geom-52}; Kalai attributes the question to Perles
+\cite[p.~1367]{Kalai}. The distinction between a face-lattice
+automorphism and a geometric symmetry is essential here.
+
+\begin{maintheorem}\label{thm:polytopal}
+There is a centrally symmetric simplicial convex six-polytope $P$
+whose face-lattice automorphism group contains a subgroup isomorphic
+to $S_3$ in which a reflection is $\tau_P$. In particular $\tau_P$
+is not central.
+\end{maintheorem}
+\begin{maintheorem}\label{thm:smooth}
+The standard smooth sphere $S^5$ admits a faithful smooth action of
+$S_3=\langle g,\tau\mid g^3=\tau^2=1,\ \tau g\tau=g^{-1}\rangle$
+with $\tau(x)=-x$ and $\Fix(g)$ a smooth circle.
+\end{maintheorem}
+Theorem~\ref{thm:smooth} strengthens the particular type of
+topological example on $S^5$ obtained from the bounded-surgery
+compactifications of \cite[\S7]{FHP} in the two respects needed here:
+smoothness of the closed action and a standard antipodal reflection.
+We do not infer these properties from the compactification.
+Sections~\ref{sec:pair}--\ref{sec:cover} give a separate compact
+relative construction. Section~\ref{sec:fan} proves the geometric
+conversion. Neither a lowest-dimension assertion nor any
+affirmative result in lower dimensions is needed in this paper.
+
+\section{The fixed circle and a relative Poincar\'e pair}\label{sec:pair}
+
+Put $G=S_3$, $K=\langle g\rangle$ and $H=\langle\tau\rangle$.
+On the tube $T=S^1\times D^4\subset \C\times\C^2$, use
+\begin{equation}\label{eq:tube}
+ g(u,z)=(u,\zeta z),\qquad
+ \tau(u,z)=(-u,\bar z),\qquad \zeta=\exp(2\pi i/3).
+\end{equation}
+These maps satisfy the dihedral relations. Nontrivial elements of
+$K$ fix precisely $S^1\times\{0\}$, and each reflection is free
+because it sends $u$ to $-u$. The action on $\partial T$ is free.
+Over the circle $S^1/(u\sim -u)$, the quotient $N=\partial T/G$
+is the mapping torus of complex conjugation on $L(3,1)=S^3/K$.
+Complex conjugation preserves the orientation of $S^3$ and inverts
+the deck group $K$. The natural map of fundamental groups to $G$
+takes the fiber generator to $g$ and a stable letter to $\tau$,
+with compatible basepoint and lift choices.
+
+By Swan's finite period-four construction for the group of order
+six, choose a finite oriented $PD_3$ complex $X$ with fundamental
+group $G$ and universal cover $\widetilde X\simeq S^3$
+\cite[Appendix]{Swan}. Let $X_J=\widetilde X/J$ for a subgroup
+$J$ of $G$. We will use marked homotopy equivalences
+\begin{equation}\label{eq:coveredx}
+ X_K\simeq L(3,1),\qquad X_H\simeq \RP^3 .
+\end{equation}
+Here the markings specify the identifications of the cyclic
+fundamental groups; orientations can be chosen compatibly. We
+recall the argument to keep track of both the marking and degree.
+
+\begin{lemma}\label{lem:degree}
+Let $r=2$ or $3$. A finite oriented $PD_3$ complex $Y$ with
+marked fundamental group $C_r$ and universal cover homotopy
+equivalent to $S^3$ is homotopy equivalent to $L(r,1)$ inducing
+the given marking. Two maps between such oriented 3-complexes
+with the same homomorphism on fundamental groups and the same
+degree are freely homotopic, after compatible choices of
+basepoints (and target orientation).
+\end{lemma}
+
+\begin{proof}
+Realize the marked homomorphism on the first two skeleta; the
+map extends over the third because the target has $\pi_2=0$.
+In the Cartan--Leray spectral sequence with $\F_r$ coefficients
+for the universal cover, the base term in bidegree $(3,0)$
+survives, as the only two rows are $0$ and $3$. Consequently the
+classifying map induces an isomorphism
+$H^3(BC_r;\F_r)\to H^3(Y;\F_r)$, and likewise for the lens
+space. The degree of the constructed map is nonzero modulo $r$.
+Changing the extensions over 3-cells by elements of the target
+$\pi_3=\Z$ changes the degree by multiples of $r$; all such
+multiples can be realized, since the coefficients of a cellular
+fundamental cycle have greatest common divisor one. As every
+unit modulo $r$ is $\pm1$, one can arrange degree $\pm1$ and
+orient the target so it is $+1$. The map on universal covers
+then has degree one and is a homotopy equivalence, proving the
+claim for the marked map. For two maps with the same marking
+one can first arrange a homotopy on the 2-skeleton. The difference
+obstruction in degree three uses the trivial coefficient
+$\Z=\pi_3$ (the deck transformations preserve orientation);
+its evaluation on the fundamental class is the difference of
+degrees divided by $r$. This is zero for equal degrees, and
+$H^3(Y;\Z)=\Z$, so the homotopy extends.
+\end{proof}
+
+Let $\lambda$ be the real line bundle on $X$ induced by the
+sign character, and put $Z=D(2\lambda)$ and $A=S(2\lambda)$.
+The bundle is oriented, and $(Z,A)$ is an oriented
+5-dimensional Poincar\'e pair. The space $A$ is the mapping
+torus of the action of the nontrivial deck transformation on
+$X_K$, since $K$ acts trivially on the circle in the sign plane
+and $\tau$ acts there by $u\mapsto -u$. That deck transformation
+inverts $K$ and has degree one. Under \eqref{eq:coveredx} it
+identifies up to homotopy with complex conjugation, by
+Lemma~\ref{lem:degree}. The homotopy gives a homotopy equivalence
+$h:N\to A$ of the mapping tori over the same base circle:
+on each fiber it is a homotopy equivalence. Such a map is
+obtained by using the homotopy between the two compositions on
+the ends of the mapping cylinder description of the tori.
+Its marking on $\pi_1$ agrees on $K$; the image of a stable
+letter in $G$ is a reflection $g^j\tau$. Conjugating the target
+marking by an element of $K$ sends this reflection to $\tau$
+without changing $g$. We use this marking henceforth.
+
+Replace $(Z,A)$ by the homotopy equivalent pair
+\[
+ (Z',N)=\left(Z\cup_h(N\times[0,1]),\,N\times\{1\}\right),
+\]
+where the attachment is at height zero. All covers and
+boundary markings below refer to this pair or, when describing
+their bundle structure, to $(Z,A)$ via its equivalence. In
+particular the connected cover of $N$ defined by the inverse
+image of $H$ is $N_H=\partial T/H$. The intersection $H\cap K=1$
+means that it is an $S^3$-bundle over the same base circle,
+not a lens-space bundle. This distinction is used in
+Section~\ref{sec:cover}.
+
+\section{Five-dimensional surgery with prescribed boundary}
+\label{sec:surgery}
+
+We use smooth normal data throughout. The Spivak fibration of
+the oriented $PD_3$ complex $X$ admits a stable vector-bundle
+reduction \cite[Theorem 2.8]{Land}. The stable normal fibration of the
+disk-bundle pair is obtained by adding the inverse of the
+fiber bundle $2\lambda$ to the normal fibration of the base.
+In particular we obtain a reduction for $Z$. Take a degree-one
+smooth normal map to $X$ associated to its reduction, and take
+the disk bundle of the pulled-back $2\lambda$ over its source.
+This supplies a degree-one normal map to $(Z,A)$ with boundary
+a closed smooth 4-manifold $B$. We use normal-map realizability
+for a vector-bundle reduction of the Spivak fibration, and the
+usual relative normal bordism and surgery conventions of
+\cite[\S10, Proposition 10.2 and Lemma 10.6]{WallSurgery}; see also \cite{Ranicki}.
+
+We compare its boundary normal map with the homotopy
+equivalence $h:N\to A$, equipped with the reduction transported
+from the smooth manifold $N$. Via $h$, the difference of
+these two boundary normal invariants belongs to $[N,\GO]$.
+
+\begin{lemma}\label{lem:boundary-normal}
+The boundary normal difference vanishes. There is a relative
+degree-one smooth normal map to $(Z',N)$ whose boundary map
+is the identity of $N$.
+\end{lemma}
+
+\begin{proof}
+We use the low-dimensional Postnikov filtration of $\GO$.
+In degrees one through five its homotopy groups are
+$0,\Z/2,0,\Z,0$, respectively, and the map to $BO$ in degree
+four is injective after tensoring with $\mathbb Q$.
+These facts follow from the fibration $\GO\to BO\to BG$ and
+the low stable $J$-homomorphism; see \cite{MM,Ranicki}.
+By the cohomology sequence of the mapping torus,
+\[
+ H^2(N;\F_2)=0,\qquad H^4(N;\Z)=\Z,\qquad H^2(N;\mathbb Q)=0 .
+\]
+The first equality uses that the fiber is a mod-two homology
+3-sphere, and the second uses its orientation-preserving
+monodromy. In the two-stage Postnikov sequence, the possible
+ambiguity in lifting the zero class in $H^2$ comes from
+$H^1(N;\F_2)$, whose image in the torsion-free $H^4(N;\Z)$
+is zero. Thus any difference is detected rationally by its
+stable bundle class, equivalently by its degree-four
+Pontryagin class. This comparison does not require a splitting
+of the Postnikov tower.
+
+The signature of $B$ is zero because $B$ bounds, and the
+signature of $N$ is zero by $H^2(N;\mathbb Q)=0$.
+The degree-one maps identify the evaluations of the relevant
+normal $p_1$ classes with the corresponding stable normal
+classes of $B$ and $N$; both are zero by the signature formula.
+Their normal invariants therefore agree. Attach the resulting
+normal bordism to replace the boundary normal map by $h$.
+Adding the collar in the mapping-cylinder model of $Z'$ then
+makes the prescribed boundary map the identity of $N$.
+\end{proof}
+
+\begin{lemma}\label{lem:l5}
+For the trivial orientation character,
+$L_5^s(\Z[S_3])=0$. In particular the relative normal map
+of Lemma~\ref{lem:boundary-normal} can be surgered to a
+simple homotopy equivalence rel boundary.
+\end{lemma}
+
+\begin{proof}
+We spell out the oriented calculation. By four-periodicity
+one computes $L_1^s$. In the splitting for
+$C_3\rtimes C_2$, the components are those indexed by $1$ and
+$3$ \cite[\S1, Theorems 3.1 and 5.5, and \S13]{HambletonTaylor};
+here the passage from the round calculation to the geometric
+groups is made before taking the simple components.
+The $1$-component is the $2$-local term from the orientable
+$C_2$ calculation, and is zero \cite[Corollary 3.3.3]{WallHermitian}.
+In the $3$-component, the real field is
+$\mathbb Q(\zeta+\zeta^{-1})=\mathbb Q$, so its number
+of real places is $m=1$. The class-group term $\gamma_E$ is
+zero. The cokernel term $\nu_E$ is zero as well: global square
+classes with even valuations at all finite primes are $\pm1$,
+and they surject onto the two square classes of the
+$3$-adic units, because $-1$ is nonsquare modulo $3$.
+Thus the exponent $m+\nu_E+\gamma_E-1$ in
+\cite[Proposition 13.4]{HambletonTaylor} is zero. In this
+dihedral case the intermediate decoration in that calculation
+agrees with $s$ \cite[\S13]{HambletonTaylor}. Both components
+are zero.
+
+Also $\Wh(S_3)=0$ \cite[Chap. 5, \S3, Theorem 3.9]{Lam}, so the finite Poincar\'e pair
+is simple (the torsion of its duality equivalences lies in
+this group). Its boundary marking is the identity, hence
+simple independently of $\Wh(\pi_1N)$. The normal map is
+five-dimensional and oriented, and the simple obstruction is
+the one just computed. Wall's relative theorem
+\cite[Theorem 6.4]{WallSurgery} applies, fixing the boundary
+diffeomorphism. We may apply it to any choice in the relative
+normal-invariant torsor, since the obstruction group is zero.
+\end{proof}
+
+\section{Standardizing the reflection cover}\label{sec:cover}
+
+We identify the standard reflection exterior as
+\begin{equation}\label{eq:exterior}
+ E=(S^3\times D^2)/((v,w)\sim(-v,-w)).
+\end{equation}
+It is the disk bundle of $2\gamma$ over $\RP^3$, where $\gamma$
+is the tautological line. In the decomposition of the standard
+sphere into $S^3\times D^2$ and $D^4\times S^1$, the standard
+antipodal map acts by minus the identity on both factors of
+each piece. Thus $E$ is the complement of the open tube about
+the standard projective line in $\RP^5$.
+
+\begin{lemma}[Boundary marking]\label{lem:marking}
+There is a homotopy equivalence of pairs
+\[
+ v:(Z'_H,N_H)\longrightarrow(E,\partial E)
+\]
+whose boundary value is a fiberwise orthogonal isomorphism over
+the base circle and extends smoothly over $T/H$ to the standard
+tube in $\RP^5$.
+\end{lemma}
+
+\begin{proof}
+The marked equivalence $X_H\simeq\RP^3$ identifies the disk
+bundles up to homotopy, by the classification of the sign line
+bundle. On the boundaries, the fiber is the universal cover of
+$X_H$ up to the chosen marking: more explicitly,
+$A_H=(\widetilde X\times S^1)/H$, and the marked equivalence
+lifts to an $H$-equivariant map $\widetilde X\to S^3$.
+It induces a map over the identity of $S^1/(u\sim -u)$,
+fiberwise of degree one. The map $h_H:N_H\to A_H$ is also
+over the same base, because $h$ was built as a map of
+mapping tori with the indicated subgroup marking.
+It follows that the composite on $N_H$ is a fiberwise
+degree-one map $N_H\to\partial E$.
+
+Both $N_H$ and $\partial E$ are sphere bundles of oriented
+Euclidean $4$-plane bundles over the circle. Their monodromies
+are respectively complex conjugation on $\C^2$ and $-I$ on
+$\R^4$, both in $SO(4)$, so the bundles admit smooth orthogonal
+trivializations. Under these trivializations, the composite is
+a loop in the space $\Map_1(S^3,S^3)$ of degree-one maps,
+with the compact-open topology. The evaluation fibration gives
+\[
+ \pi_1\Map_1(S^3,S^3)\cong\pi_4(S^3)=\Z/2
+\]
+since $\pi_2(S^3)=\pi_1(S^3)=0$. The map from
+$\pi_1SO(4)$ is surjective: the stabilizer $SO(3)$ induces an
+isomorphism on $\pi_1$ of $SO(4)$, since the quotient is $S^3$,
+and its action on $S^3$ fixing
+a pole gives the unstable $J$ in degree one. This is in the
+stable range, and stable $J$ in degree one maps onto
+$\pi_1^{\mathrm s}=\Z/2$ \cite[Example 6.20]{Ranicki}.
+Thus either loop class is represented by a smooth loop of
+orthogonal maps. The resulting boundary diffeomorphism is
+fiberwise homotopic to the original marking. It extends smoothly
+over the $4$-disk fibers by the same matrices, rather than by
+coning an arbitrary boundary homeomorphism. Finally use
+homotopy extension for the boundary inclusion in the mapping
+cylinder to make this diffeomorphism the boundary value of the
+equivalence $v$.
+\end{proof}
+
+Write $Q=\Th(2\lambda)=Z/A$ and $Q_H=\Th(2\lambda|_{X_H})$.
+They have the homotopy types of $Z'/N$ and $Z'_H/N_H$.
+The three-sheeted covering of pairs induces a based map
+$p:Q_H\to Q$ on cofibers.
+
+\begin{lemma}[Relative normal invariants]\label{lem:normal-transfer}
+For $U=Q,Q_H$ there is a natural exact sequence of groups
+\begin{equation}\label{eq:short}
+ 0\longrightarrow \widetilde H^4(U;\Z)
+ \longrightarrow[U,\GO]
+ \longrightarrow\widetilde H^2(U;\F_2)\longrightarrow0.
+\end{equation}
+In particular $p^*:[Q,\GO]\to[Q_H,\GO]$ is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+For a complex of dimension at most five, the map into $\GO$
+is computed by its two nonzero Postnikov stages in this range.
+Applying based maps gives the exact segment
+\[
+ \widetilde H^1(U;\F_2)\longrightarrow\widetilde H^4(U;\Z)
+ \longrightarrow[U,\GO]\longrightarrow
+ \widetilde H^2(U;\F_2)\xrightarrow{k_*}\widetilde H^5(U;\Z).
+\]
+Here $k$ is the first integral Postnikov class of this
+two-stage system. At the prime two it is the class $\beta Sq^2$:
+use the corresponding description of $G/PL$ and the
+$6$-connected fiber $PL/O$ of $G/O\to G/PL$
+\cite[Theorem 4.8 and its proof]{MM}. One must not assume
+the system is a product. The sequence and its maps are natural, with the group
+structures from the infinite loop space description of the
+stable normal-invariant spaces \cite{MM,Ranicki}.
+In particular $k_*$ is additive. Equivalently, for the vanishing
+needed here, its universal class is torsion because
+$K(\F_2,2)$ has zero positive-degree rational cohomology.
+By the oriented Thom isomorphism,
+$\widetilde H^1(U;\F_2)=0$ and $\widetilde H^5(U;\Z)=\Z$.
+Consequently $k_*=0$ on these two spaces, giving
+\eqref{eq:short}. No split extension is asserted.
+
+The right term is $\F_2$ on either side, and pullback is the
+identity on the Thom fiber class. For the left term, Thom
+isomorphism identifies pullback with
+$H^2(X;\Z)\to H^2(X_H;\Z)$. Both groups are $\Z/2$: oriented
+three-dimensional Poincar\'e duality gives $H_2=0$ since
+$H^1(-;\Z)=0$, and the abelianizations of $S_3$ and $H$ are
+$C_2$. Their map under inclusion is an isomorphism, so the
+universal coefficient theorem gives an isomorphism in
+$H^2(-;\Z)$. Thus both end maps of the natural short exact
+sequences are isomorphisms. The short five lemma gives the
+middle isomorphism.
+\end{proof}
+
+We make the adjustment on a smooth target to spell out the
+basepoint and the covering naturality. First choose any smooth
+relative solution $W_0\to Z'$ from Lemma~\ref{lem:l5}. Its
+lift, followed by the marked equivalence of
+Lemma~\ref{lem:marking}, gives a simple homotopy equivalence
+$f:W_{0,H}\to E$ restricting to the specified boundary
+diffeomorphism. Here $\Wh(H)=0$ as well, for $H$ is a retract
+of $S_3$ via the sign quotient. Choose a homotopy inverse $u:E\to W_{0,H}$
+with inverse boundary marking. The smooth target $W_0$ is
+based by its identity normal map, and $W_{0,H}$ by the lift
+of that identity. Thus pullback of smooth relative normal
+maps on this three-sheeted cover really is the homomorphism
+on relative normal invariants, under the identifications of
+cofibers with $Q$ and $Q_H$. In particular this assertion
+does not assume that normal-invariant torsors based at
+arbitrary reductions have compatible zero points.
+
+By Lemma~\ref{lem:normal-transfer}, the relative normal
+invariant of $u$ is the pullback of an invariant on $W_0$.
+Realize the latter by a relative degree-one smooth normal map
+to $W_0$ and apply Lemma~\ref{lem:l5} to turn it into a
+relative simple homotopy equivalence $w:W\to W_0$.
+Its lift $w_H:W_H\to W_{0,H}$ and $u$ now lie in the same
+relative normal-bordism class. Postcomposing a bordism by
+$f$ gives a relative normal bordism over $E$ from $f w_H$
+to $fu$, which is marked homotopic to $\id_E$.
+In this composition stable normal data are carried by the
+inverse of $f$ on the target; both ends use the same data.
+Equivalently, the normal-invariant composition formula
+says the resulting relative invariant on $E$ is zero.
+The zero invariant does not, by itself, imply that this is
+the standard relative structure. The next lemma deals
+precisely with that zero fiber.
+
+\begin{lemma}[Local Kervaire correction]\label{lem:kervaire}
+Every smooth simple structure on $E$ rel $\partial E$ with
+zero relative normal invariant is the standard relative structure.
+\end{lemma}
+
+\begin{proof}
+The oriented surgery groups in degree six are
+\[
+ L_6^s(\Z)\cong L_6^s(\Z[C_2])\cong\Z/2,
+\]
+by the trivial- and order-two rows of
+\cite[Theorem 13A.1]{WallSurgery} (also
+\cite[Corollary 3.3.3]{WallHermitian} for $C_2$).
+Extension of scalars for $1\to C_2$ has augmentation as a
+left inverse, and therefore induces an isomorphism here.
+
+There is a stably framed smooth 6-manifold of Kervaire
+invariant one: one can use $S^3\times S^3$ with the two
+factor framings twisted as in \cite[\S16, p.~243]{WallSurgery};
+see also \cite[Introduction]{HHR}. The untwisted product
+framing is not the one used here. Take the degree-one collapse
+normal map to $S^6$, arranged to be a framed diffeomorphism
+above a small disk, and remove that disk on both sides.
+This gives a normal map to $D^6$ that is the identity on the
+boundary, with simply connected surgery obstruction the
+nonzero element of $L_6^s(\Z)$. Insert it in an interior disk
+of $E\times I$, leaving the outside map equal to the identity.
+In the universal cover the inserted disks are disjoint, and
+the middle-dimensional surgery kernel with its quadratic
+structure is obtained by extending scalars from the kernel
+of the local map. Thus its obstruction is the nonzero
+element in $L_6^s(\Z[C_2])$.
+
+A zero relative normal invariant gives a relative normal
+bordism from the given structure to the identity, with product
+side boundary. If its obstruction is nonzero, concatenate the
+local correction cylinder at the identity end. Additivity
+makes the six-dimensional obstruction zero, without changing
+the boundary maps. Smooth surgery rel the whole boundary gives
+a simple homotopy equivalence of the bordism to the product.
+It is a relative $s$-cobordism. The smooth relative
+$s$-cobordism theorem in dimension six gives a diffeomorphism
+of the ends respecting their boundary markings. This proves
+the assertion about the zero fiber without assigning a group
+structure to the structure set.
+\end{proof}
+
+\subsection*{Closing the action}
+Apply Lemma~\ref{lem:kervaire} to the marked equivalence
+$W_H\to E$. In particular $W_H$ is diffeomorphic to $E$
+relative to the orthogonal boundary marking of
+Lemma~\ref{lem:marking}. Glue the universal cover $\widetilde W$
+to $T$ along their $G$-equivariantly identified boundaries.
+Indeed, the $G$-cover induced on the boundary by
+$\pi_1(N)\to\pi_1(Z')$ is precisely $\partial T\to N$ by the
+marking in Section~\ref{sec:pair}. Smooth equivariant collars
+give a smooth closed connected manifold $M$ with a faithful
+$G$ action. On the exterior it is free, and on the tube it
+has precisely the fixed sets described in \eqref{eq:tube}.
+In particular $H$ acts freely. The quotient $M/H$ is formed
+by gluing $W_H$ to $T/H$. By the two preceding lemmas this
+is smoothly the standard exterior glued to the standard
+tube, hence the standard $\RP^5$. The connected double
+cover is its universal cover. Lifting the diffeomorphism
+to $\RP^5$ gives a smooth identification of $M$ with
+standard $S^5$ carrying $\tau$ to the standard antipodal
+map. This proves Theorem~\ref{thm:smooth}.
+
+\section{Equivariant triangulation and antipodal regularization}
+\label{sec:fan}
+
+First transport the smooth finite group action to an action on
+a centrally symmetric geometric triangulation of a polyhedral
+sphere. Illman's smooth equivariant triangulation theorem
+\cite{Illman} provides a finite equivariant triangulation of
+$M$. After sufficient equivariant subdivision the free
+$H$-quotient acquires its induced smooth triangulation. One can
+ensure that the quotient simplices form a simplicial complex:
+in an invariant metric, take the mesh less than a third of
+the minimum displacement by the nonidentity element of $H$.
+When two lifted simplices have equal image vertex sets, align
+one lift of a vertex; any other two lifts of a common vertex
+in those simplices have distance less than twice the mesh,
+and hence coincide. The same small-mesh condition prevents
+two vertices of a simplex from belonging to one $H$-orbit.
+The quotient PL structure is the one compatible with its
+smooth structure.
+
+The boundary $D$ of a standard crosspolytope in $\R^6$ has a
+geometric antipodal action. Radial projection to the smooth
+sphere, with a sufficiently fine antipodal subdivision, gives
+another compatible smooth triangulation of its projective
+quotient. Whitehead's uniqueness of the PL structure determined
+by smooth triangulations \cite[Theorem 1]{Whitehead} and the
+diffeomorphism $M/H\cong\RP^5$ give a PL homeomorphism of the
+quotients. Lift it to the universal double covers. This is an
+$H$-equivariant PL homeomorphism from the PL model of $M$
+to $D$. We use the PL homeomorphism, not the assumption that
+a smooth conjugating diffeomorphism itself is linear on fixed
+triangulations.
+
+The conjugated maps of $G$ are PL on $D$ and $\tau=-I$ there.
+Choose a single geometric triangulation $B$ of $D$, refining
+its faces, on whose simplices every $g\in G$ is affine,
+and refine enough that each image simplex lies in a face of
+$D$. Overlay the finitely many triangulations $gB$ by taking
+all intersections and their faces. This is a polyhedral complex.
+Every element $h$ of $G$ maps an intersection affinely to the
+intersection obtained by replacing $g$ by $hg$: each intersection
+lies in a simplex of $B$. The face-barycenter subdivision of
+this complex is therefore $G$-invariant. Coning the resulting
+simplices to the origin produces a finite, complete, pointed
+simplicial fan invariant under negation. The full group acts
+on its abstract face poset, but need not act linearly on
+$\R^6$.
+
+\begin{lemma}[Antipodal regularization]\label{lem:fan}
+Let $\Delta$ be a finite, complete, pointed simplicial fan in
+$\R^d$ with $-\Delta=\Delta$. There is a finite sequence of
+geometrically antipodal derived subdivisions, after which the
+fan is the fan of cones over the proper faces of a centrally
+symmetric simplicial convex $d$-polytope. Every abstract
+face-poset automorphism of $\Delta$ extends canonically and
+faithfully to the final fan. The extension of the original
+antipodal involution is geometric negation.
+\end{lemma}
+
+\begin{proof}
+A wall is a cone of codimension one. Let $\mathcal H$ be
+the set of distinct hyperplanes spanned by the walls of
+$\Delta$, and choose nonzero linear equations $\ell_J$ for
+them. The function
+\[
+ \Phi_0(x)=\sum_{J\in\mathcal H}|\ell_J(x)|
+\]
+is even, convex, and positively homogeneous of degree one.
+Its domains of linearity are the chambers of the arrangement;
+each is contained in a cone of $\Delta$, because each original
+full-dimensional cone is the intersection of its wall
+half-spaces. The common kernel of the $\ell_J$ is zero:
+the wall hyperplanes of any full-dimensional pointed simplicial
+cone already have zero common intersection. Hence $\Phi_0$
+is positive away from zero.
+
+We next make an iterated derived subdivision subordinate to
+the arrangement, without giving up any of the abstract
+automorphisms. Process the hyperplanes one at a time. In one
+derived subdivision of the current fan, select the new ray
+in the relative interior of each nonzero cone, using the old
+ray itself on a one-dimensional cone. If the relative interior
+of the cone meets both open sides of the hyperplane being
+processed, select its ray in the hyperplane. These choices
+are possible and can be made for opposite cones in pairs.
+A new cone is generated by the rays of a chain of old cones.
+Two such rays cannot be strictly on opposite sides of the
+hyperplane: the larger member of their chain would meet both
+open sides and its selected ray would be on the hyperplane.
+Thus this step refines the hyperplane decomposition and
+preserves all earlier refinements. At the end the refined
+fan $\Delta'$ refines every hyperplane. The abstract
+combinatorics of each step is the flag construction, independent
+of the chosen positions. It extends every automorphism
+canonically and faithfully, since it retains old rays and
+all actions there. The choices in opposite pairs realize
+negation throughout.
+
+It remains to make every new wall strictly convex. This uses
+the stellar perturbation underlying
+\cite[proof of Theorem 1, Claim 3]{AI}. Write the derived steps
+as stellar subdivisions in decreasing face dimension.
+Initially set $\psi=0$. Suppose a ray through
+$\nu=\sum_{i\in I}a_i u_i$, all $a_i>0$, is inserted in the
+relative interior of the face with rays $u_i$ for $i\in I$.
+Represent the other rays of an affected full cone by the
+remaining members of a basis of rays $u_j$. Give the new ray
+value $-1$ at $\nu$, retain zero on the other rays, and extend
+linearly on the new cones. On each affected old full cone,
+in coordinates $x=\sum_j t_j u_j$, $t_j\ge0$, this local
+function is
+\[
+ b(x)=-\min_{i\in I}t_i/a_i .
+\]
+Indeed each new cone is characterized by which ratio is smallest.
+The function is convex on the old cone and has a strict convex
+fold across each new wall in its interior. It fits the
+corresponding functions on neighboring affected cones because
+the values on the shared new rays agree. Add a sufficiently
+small positive multiple of $b$ to the previous function
+$\psi$ to preserve all already strict folds inside the
+original full cones. Doing this finitely many times gives a
+homogeneous piecewise-linear function on $\Delta'$ strictly
+convex across every final wall not on the wall skeleton of
+$\Delta$. Convexity across the old wall skeleton is not needed
+at this stage.
+
+Replace $\psi$ by its even part
+$\psi_e(x)=(\psi(x)+\psi(-x))/2$. The new fan and the old wall
+skeleton are invariant under negation, so the strict folds
+inside the old cones survive averaging. For sufficiently
+small $\epsilon>0$ the function
+$\Phi=\Phi_0+\epsilon\psi_e$ is positive off zero and strictly
+convex across each wall of $\Delta'$. On a final wall
+contained in an original wall, the latter fold is supplied by
+$\Phi_0$; on all other walls the perturbation is strict and
+$\Phi_0$ is convex. Checking slopes along generic lines and
+then taking limits gives global convexity. The maximal linearity
+domains are exactly the full cones of $\Delta'$.
+
+Finally $P=\{x:\Phi(x)\le1\}$ is a compact full-dimensional
+centrally symmetric convex polytope. Its facets are the
+sections $\Phi=1$ of the full cones, which are simplices
+because $\Delta'$ is simplicial and $\Phi$ is positive
+on its rays. The face fan is exactly $\Delta'$, with the
+claimed actions. 
+\end{proof}
+
+\section{Convex counterexamples and higher dimensions}
+\label{sec:conclusion}
+Apply Lemma~\ref{lem:fan} to the fan built from
+Theorem~\ref{thm:smooth}. Its extended action is faithful,
+and the involution $\tau$ is still geometric negation.
+The relation $\tau g\tau=g^{-1}\ne g$ is therefore a
+relation of face-lattice automorphisms of the resulting
+centrally symmetric simplicial six-polytope. This proves
+Theorem~\ref{thm:polytopal}.
+
+\begin{corollary}\label{cor:all}
+There is a centrally symmetric simplicial convex counterexample
+in every dimension $d\ge6$.
+\end{corollary}
+\begin{proof}
+Given a centrally symmetric simplicial example $P\subset\R^d$,
+take
+\[
+ P'=\operatorname{conv}\bigl((P,0)\cup\{\pm e_{d+1}\}\bigr).
+\]
+This is the centrally symmetric bipyramid with boundary complex
+$\partial P*S^0$. Extend the $S_3$ action to the two added
+vertices through the sign homomorphism $S_3\to C_2$.
+It is still faithful on the original vertices, and $\tau$ is
+antipodal both there and on the two added vertices. The
+noncommutation persists. Iteration proves the claim.
+\end{proof}
+
+The argument does not address minimality of dimension. In
+particular Corollary~\ref{cor:all} is logically independent of
+any affirmative result below dimension six.
+
+\appendix
+\section{An alternative correction by an L-group transfer}
+This appendix is not used in the proof. It records why the
+prior transfer approach gives the same correction as
+Lemma~\ref{lem:kervaire}. With the boundary fixed, Wall's
+relative surgery sequence gives a transitive \(L_6^s\)-action
+on the fiber over a fixed normal invariant
+\cite[\S10]{WallSurgery}. Restricting a realization bordism to
+a cover restricts its based surgery kernel; thus this action
+is compatible with the algebraic finite-cover transfer. Write
+\(U=\ind_1^H\res_1^H\) on \(L_6^s(\Z H)\). The two
+\(H\)-double cosets in \(G=S_3\) have stabilizer intersections
+\(H\) and \(1\), respectively, so the double-coset formula gives
+\[
+ \res_H^G\ind_H^G=1+U.
+\]
+Moreover \(U^2=\ind_1^H(2\,\id)\res_1^H=0\), since
+\(L_6^s(\Z)=\Z/2\). Hence \(1+U\) is invertible with inverse
+\(1-U\), and \(\res_H^G\) is surjective. One could therefore
+correct the residual structure upstairs before taking the
+\(H\)-cover. The local proof in the body avoids this transfer
+step.
+
+\begin{thebibliography}{99}
+\bibitem{AI}
+K.~A. Adiprasito and I.~Izmestiev,
+\emph{Derived subdivisions make every PL sphere polytopal},
+Israel J. Math. \textbf{208} (2015), 443--450.
+\href{https://arxiv.org/abs/1311.2965}{arXiv:1311.2965}.
+
+\bibitem{FHP}
+S.~C. Ferry, I.~Hambleton, and E.~K. Pedersen,
+\emph{A survey of bounded surgery theory and applications},
+in \emph{Algebraic Topology and its Applications},
+Mathematical Sciences Research Institute Publications 27,
+Springer, 1994, 57--80.
+
+\bibitem{HambletonTaylor}
+I.~Hambleton and L.~R. Taylor,
+\emph{A guide to the calculation of the surgery obstruction
+groups for finite groups},
+in \emph{Surveys on Surgery Theory}, vol.~1, Ann. of Math.
+Stud. 145, Princeton University Press, 2000, 225--274.
+
+\bibitem{HHR}
+M.~A. Hill, M.~J. Hopkins, and D.~C. Ravenel,
+\emph{On the nonexistence of elements of Kervaire invariant one},
+Ann. of Math. (2) \textbf{184} (2016), 1--262.
+\href{https://arxiv.org/abs/0908.3724}{arXiv:0908.3724}.
+
+\bibitem{Illman}
+S.~Illman, \emph{Smooth equivariant triangulations of
+\(G\)-manifolds for \(G\) a finite group},
+Math. Ann. \textbf{233} (1978), 199--220.
+
+\bibitem{Kalai}
+G.~Kalai, \emph{Combinatorics and convexity},
+in \emph{Proceedings of the International Congress of
+Mathematicians}, Z\"urich 1994, Birkh\"auser, 1995, 1363--1374.
+
+\bibitem{Lam}
+T.~Y. Lam, \emph{Induction theorems for Grothendieck groups
+and Whitehead groups of finite groups},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{1} (1968), 91--148.
+
+\bibitem{Land}
+M.~Land, \emph{Reducibility of low-dimensional Poincar\'e
+duality spaces}.
+M\"unster J. Math. \textbf{15} (2022), 47--81.
+
+\bibitem{MM}
+I.~Madsen and R.~J. Milgram,
+\emph{The Classifying Spaces for Surgery and Cobordism of
+Manifolds}, Ann. of Math. Stud. 92, Princeton University
+Press, 1979.
+
+\bibitem{Ranicki}
+A.~Ranicki, \emph{Algebraic and Geometric Surgery},
+Oxford Mathematical Monographs, Oxford University Press, 2002.
+
+\bibitem{Swan}
+R.~G. Swan, \emph{Periodic resolutions for finite groups},
+Ann. of Math. (2) \textbf{72} (1960), 267--291.
+
+\bibitem{WallHermitian}
+C.~T.~C. Wall, \emph{Classification of Hermitian forms.
+VI. Group rings},
+Ann. of Math. (2) \textbf{103} (1976), 1--80.
+
+\bibitem{WallSurgery}
+C.~T.~C. Wall, \emph{Surgery on Compact Manifolds},
+second edition, edited by A. A. Ranicki,
+Mathematical Surveys and Monographs 69,
+American Mathematical Society, 1999.
+
+\bibitem{Whitehead}
+J.~H.~C. Whitehead, \emph{On \(C^1\)-complexes},
+Ann. of Math. (2) \textbf{41} (1940), 809--824.
+\end{thebibliography}
+\end{document}

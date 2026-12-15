@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdfcreator={LaTeX},pdfproducer={pdfTeX},
+  pdftitle={Centrality of the Antipodal Involution in Dimensions d <= 5}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Homeo}{Homeo}
+\DeclareMathOperator{\Diff}{Diff}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\Fix}{Fix}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\title{Centrality of the Antipodal Involution on Centrally Symmetric
+Polytopes and Spheres in Dimensions \texorpdfstring{$d\le 5$}{d <= 5}}
+\author{}
+\date{December 2026\thanks{This unrefereed draft was prepared with substantial AI assistance; its mathematical arguments have not yet been independently verified by human domain experts.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $P=-P$ be a centrally symmetric convex $d$-polytope and
+let $\tau$ be its antipodal face-lattice involution. We prove
+that $\tau$ lies in the center of the face-lattice automorphism
+group when $d\le5$, without assuming simpliciality. More
+generally, we prove centrality for a cell-free involution of the
+face poset of a finite regular CW complex whose space is a
+topological $3$-sphere, or whose barycentric subdivision is a
+PL $4$-sphere. Borel's fixed-point formula reduces the question
+to a dihedral action with a free reflection. On $S^3$ we use
+smoothing and orthogonalization. On a PL $4$-sphere we use
+transverse rotation numbers in the two-dimensional fixed-set
+case, and the Hambleton--Pedersen obstruction in the isolated
+fixed-point case.
+\end{abstract}
+
+\section{Introduction and main results}
+Let $\cK$ be a finite regular CW complex. Write $\cL(\cK)$ for
+its face poset, ordered by inclusion of cell closures, with a
+bottom element $\hat 0$ and a top element $\hat 1$ adjoined.
+Write $G=\Aut(\cL(\cK))$. An involution $\tau\in G$ is
+\emph{cell-free} if it fixes no cell (equivalently, no element
+other than $\hat 0,\hat 1$).
+
+The boundary of a centrally symmetric convex polytope $P=-P$
+is a regular CW complex whose order complex is a PL sphere.
+Its antipodal involution sends a face $F$ to $-F$. If a
+nonempty proper face satisfied $F=-F$, the midpoint of $y$
+and $-y$, for any $y\in F$, would put $0$ on the boundary,
+contrary to $0\in\operatorname{int}P$. Thus the involution
+is cell-free. Problem \texttt{1994-geom-52} concerns whether
+it is central in $\Aut(\cL(P))$, or, equivalently, whether
+$\phi(-v)=-\phi(v)$ for every vertex $v$ and every
+face-lattice automorphism $\phi$. The equivalence follows
+since each face is determined by its vertex set.
+
+\begin{theorem}\label{thm:main}
+Let $\cK$ be a finite regular CW complex and let
+$\tau\in G=\Aut(\cL(\cK))$ be a cell-free involution.
+\begin{enumerate}
+\item\label{part:three}
+If $|\cK|$ is homeomorphic to $S^3$, then $\tau\in Z(G)$.
+\item\label{part:four}
+If the order complex of
+$\cL(\cK)\setminus\{\hat 0,\hat 1\}$ is a PL $4$-sphere,
+then $\tau\in Z(G)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:poly}
+The antipodal face-lattice involution of any centrally symmetric
+convex $d$-polytope, simplicial or not, is central for $d\le5$.
+\end{corollary}
+
+The cases $d=1,2$ are elementary: a segment has just two vertices,
+and on the cyclic boundary of a centrally symmetric polygon
+the antipodal permutation is the half-turn. For $d=3$, Mani's
+realization theorem \cite{mani} realizes the full combinatorial
+symmetry group orthogonally. After translation to the invariant
+center, a free orthogonal involution on the radially identified
+boundary sphere is necessarily $-I$. This proves the claim in
+dimension three. Theorem~\ref{thm:main} proves the remaining
+two cases of Corollary~\ref{cor:poly}. The scope of the argument
+ends at $d=5$. It does not settle the higher-dimensional
+dihedral cases that may arise for $d\ge6$, and it makes
+no claim that the dimension bound is optimal.
+
+\section{Barycentric freeness and the dihedral reduction}
+Set
+\[
+ X=\bigl|\Delta\bigl(\cL(\cK)\setminus\{\hat 0,\hat 1\}\bigr)\bigr|.
+\]
+Regularity identifies $X$ with the barycentric subdivision of
+$|\cK|$. The poset automorphisms act simplicially on $X$.
+
+\begin{lemma}\label{lem:fixed}
+The action on $X$ is faithful. For each subgroup $H\le G$,
+its fixed set $X^H$ is the full subcomplex on the fixed vertices.
+In particular, a cell-free involution acts freely on $X$.
+\end{lemma}
+\begin{proof}
+The vertices are the cells of $\cK$, proving faithfulness.
+If an element fixes a point of the relative interior of a
+simplex, it preserves that simplex. Its action on the chain
+of vertices preserves their strict order, so it fixes each
+vertex and hence the whole simplex pointwise. This argument
+applies to every element of $H$. Conversely, a simplex with
+fixed vertices is fixed pointwise. A cell-free involution has
+no fixed vertex and therefore no fixed point.
+\end{proof}
+
+\begin{lemma}\label{lem:reduction}
+Suppose $X$ is a topological $(d-1)$-sphere, $d\ge2$.
+If a cell-free involution $\tau$ is not central in $G$, then
+there is a dihedral subgroup
+\[
+ D_{2p}=\langle g,\tau\mid g^p=\tau^2=1,\ \tau g\tau^{-1}=g^{-1}\rangle
+\]
+for an odd prime $p$, acting faithfully on $X$ with every
+reflection acting freely.
+\end{lemma}
+
+\begin{proof}
+There is a conjugate $\sigma=\phi\tau\phi^{-1}\ne\tau$.
+Set $r=\tau\sigma$, of order $m\ge2$; the subgroup generated by
+$\tau,\sigma$ is dihedral of order $2m$, with $\tau r\tau=r^{-1}$.
+If $m=2k$, the central involution $z=r^k$ is distinct from
+$\tau$, so $E=\langle \tau,z\rangle\cong C_2\times C_2$.
+If $k=2j$, then $r^{-j}\tau r^j=\tau z$; if $k=2j+1$,
+then $r^{-j}\sigma r^j=\tau z$. Thus $\tau$ and $\tau z$ are
+free by Lemma~\ref{lem:fixed}, and $X^E$ is empty.
+
+For a mod-$2$ cohomology sphere $Y$, let $n(Y)$ denote its
+cohomology dimension, with $n(\varnothing)=-1$. Borel's
+formula \cite[Ch.~XIII, Theorem~2.3]{borel} gives
+\[
+ n(X)-n(X^E)=
+ \sum_{[E:H]=2}\bigl(n(X^H)-n(X^E)\bigr).
+\]
+Hence $n(X^z)=d-1$ and $H_{d-1}(X^z;\F_2)\ne0$.
+A proper subcomplex $A\subset X$ has zero top-dimensional
+homology over $\F_2$: for $x$ in the complement, the composite
+\[
+ H_{d-1}(X;\F_2)\longrightarrow H_{d-1}(X,A;\F_2)
+ \longrightarrow H_{d-1}(X,X\setminus\{x\};\F_2)
+\]
+is an isomorphism by the local fundamental class. Exactness
+and $H_d(X,A;\F_2)=0$ now give the claim. Thus $X^z=X$,
+contradicting faithfulness. So $m$ is odd. For a prime $p\mid m$,
+take $g=r^{m/p}$. All reflections of $D_{2p}$ are conjugate
+to $\tau$, and hence free.
+\end{proof}
+
+\section{Topological 3-spheres}\label{sec:three}
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part~\ref{part:three}]
+If $\tau$ were not central, Lemma~\ref{lem:reduction} would give
+a faithful continuous action $\rho$ of $D_{2p}$ on $S^3$.
+Choose a metric $d_0$ on $S^3$, and put
+\[
+ \delta_1=\min_{x\in S^3} d_0(\rho(\tau)x,x)>0,\qquad
+ \delta_2=\max_{x\in S^3} d_0(\rho(g)x,x)>0.
+\]
+By Pardon's smoothing theorem \cite[Theorem~1.1]{pardon},
+there is a smooth action $\rho'$ with
+\[
+ \sup_{h\in D_{2p}}\sup_{x\in S^3}d_0\bigl(\rho(h)x,\rho'(h)x\bigr)
+ <\frac{1}{2}\min(\delta_1,\delta_2).
+\]
+The triangle inequality gives
+$d_0(\rho'(\tau)x,x)>\delta_1/2$ everywhere; at a point of
+maximal displacement by $\rho(g)$ it gives
+$d_0(\rho'(g)x,x)>\delta_2/2$. Thus $\rho'(\tau)$ acts
+freely and $\rho'(g)\ne1$, without needing conjugacy of
+$\rho$ and $\rho'$.
+
+By \cite[Theorem~E]{dinkelbachleeb}, the smooth action of the
+image group is smoothly conjugate to an orthogonal action
+on $S^3$. In the resulting real representation of $D_{2p}$,
+each one-dimensional summand is trivial on $g$; every
+two-dimensional irreducible summand is a standard dihedral
+representation with $g$ a nontrivial rotation and $\tau$
+a reflection. There must be such a two-dimensional summand
+since $g$ acts nontrivially. Its $+1$ reflection eigenline
+gives fixed points on $S^3$, a contradiction.
+\end{proof}
+
+\begin{remark}
+For a PL $3$-sphere one can also use Milnor's $2p$-condition
+\cite{milnor} when $X^g=\varnothing$: then the whole dihedral
+action is free. In the circle fixed-set case there is a PL
+link rotation-number argument of the kind used in
+Section~\ref{sec:four}. The argument above via
+\cite{pardon,dinkelbachleeb} handles topological $3$-spheres
+without making that distinction.
+\end{remark}
+
+\section{PL 4-spheres}\label{sec:four}
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part~\ref{part:four}]
+Assume again that $\tau$ is not central and take the subgroup
+of Lemma~\ref{lem:reduction}. Its element $g$ has odd order,
+so it preserves orientation, whereas $\tau$ reverses it:
+Lefschetz gives $0=L(\tau)=1+\deg(\tau)$ on $S^4$.
+
+Put $F=X^g$. Smith theory \cite[Chs.~IV--V]{borel} gives either the empty
+set or a mod-$p$ cohomology sphere of dimension $r\le3$.
+We use also the local Smith statement for fixed sets in a
+mod-$p$ cohomology manifold: the nonempty fixed cohomology
+sphere has the local cohomology-manifold property in its
+sphere dimension. By Lemma~\ref{lem:fixed}, simplices outside
+$F$ occur in orbits of size $p$. Hence
+\[
+ \chi(F)\equiv\chi(X)=2\pmod p.
+\]
+The empty case and odd $r$ have Euler characteristic zero;
+therefore $r=2$ or $0$.
+
+\medskip\noindent
+\textbf{Case 1: $r=2$.}
+For $v\in F$ a vertex, $L_v=\lk_X(v)$ is a PL $3$-sphere.
+The $C_p$-action on $L_v$ is faithful: if $g$ were the
+identity there, it would fix the star of $v$ pointwise, and
+propagation across codimension-one faces of $4$-simplices
+would make $g$ the identity on the whole sphere. Indeed a
+fixed top simplex forces its unique neighbor across each
+facet to be fixed pointwise, and the dual adjacency graph
+is connected. Smith theory and the Euler congruence on $L_v$
+show that $L_v^g=\lk_F(v)$ is empty or a mod-$p$ cohomology
+$1$-sphere. The empty case would make $v$ isolated, contrary
+to connectedness of $F$ and its nonzero $H_2(F;\F_p)$.
+For a fixed vertex of $L_v$, its link is a PL $2$-sphere
+with faithful $C_p$-action by the same propagation argument
+in dimension three. Its fixed set is a mod-$p$ cohomology
+$0$-sphere by Smith theory and the Euler congruence, hence
+two points by the local Smith statement. Thus $L_v^g$ is
+a connected PL circle. It follows that $F$ is a closed
+connected PL surface. It is orientable because $p$ is odd
+and $H_2(F;\F_p)\ne0$. Surface classification and
+$\chi(F)=2$ identify it as a PL $2$-sphere.
+
+The involution $\tau$ preserves $F$ because it conjugates
+$g$ to $g^{-1}$. It is free on $F$, so
+$0=L(\tau|_F)=1+\deg(\tau|_F)$.
+Orient $X$ and $F$. For each positively oriented
+$2$-simplex $\sigma=[v_0,v_1,v_2]$ of $F$, orient the link
+circle $C_\sigma=\lk_X(\sigma)$ so that a positively
+oriented edge $[w_0,w_1]$ yields a positive simplex
+$[v_0,v_1,v_2,w_0,w_1]$ in $X$. The action of $g$ on
+$C_\sigma$ preserves orientation and is free; a fixed point
+there would give a fixed simplex strictly containing
+$\sigma$. Write $k(\sigma)\in(\Z/p)^\times$ for its
+rotation residue, using the convention that the positive
+generator of $\pi_1(C_\sigma/C_p)$ has monodromy
+$g^{k(\sigma)^{-1}}$.
+
+Let adjacent positive triangles be
+$\sigma_1=[v_0,v_1,v_2]$ and $\sigma_2=[v_1,v_0,v_3]$.
+Orient the PL $2$-sphere $L_e=\lk_X([v_0,v_1])$ by the
+ordered edge $[v_0,v_1]$. Its fixed set is
+$\lk_F([v_0,v_1])=\{v_2,v_3\}$. Remove disjoint small
+invariant open disks centered at these two vertices,
+obtained by shrinking their cone stars. The remaining
+annulus is $g$-free, and its boundary circles identify
+equivariantly with the two link circles $C_{\sigma_i}$.
+With their specified orientations, the first circle has
+the disk-boundary orientation at $v_2$, while the second
+has the opposite of the disk-boundary orientation at $v_3$:
+the initial edge has been reversed in $\sigma_2$. Thus the
+two oriented circles have the same homology class in the
+annulus. Their images in the quotient annulus also have
+the same class; covering monodromy is therefore equal.
+It follows that $k(\sigma_1)=k(\sigma_2)$. Connectedness
+of the triangle adjacency graph of $F$ makes the residue
+constant, say $k$.
+
+Now $\tau$ reverses the orientations of both $F$ and $X$.
+The positive orientation on the image triangle is represented
+by $[\tau(v_1),\tau(v_0),\tau(v_2)]$. The reversal of this
+vertex order relative to the image order cancels the reversal
+of $X$, so the induced map on the oriented link circles
+preserves orientation. Hence $\tau g\tau^{-1}$ has residue
+$k$ on the image link, but $g^{-1}$ has residue $-k$ there.
+This is impossible for $k\in(\Z/p)^\times$ and $p$ odd.
+
+\medskip\noindent
+\textbf{Case 2: $r=0$.}
+By Smith theory with its local statement, $F$ consists of two
+isolated vertices, say $x_+,x_-$. The free involution $\tau$
+swaps them. Every nontrivial power of $g$ has precisely this
+fixed set, and every reflection is free. Thus the action is
+pseudofree, meaning free outside the two-point singular set,
+with stabilizer $C_p$ at each singular point.
+
+The link $L_+=\lk_X(x_+)$ is a PL $3$-sphere on which $C_p$
+acts freely and simplicially. The quotient is a closed PL
+$3$-manifold. Choose a smoothing of the quotient and lift
+its atlas along the covering; this makes $L_+$ a smooth
+$3$-sphere, using uniqueness of the smooth structure in
+dimension three, and the deck transformations are smooth.
+Dinkelbach--Leeb \cite[Theorem~E]{dinkelbachleeb} conjugates
+this action to an orthogonal action. Coning the conjugacy
+gives the linear local model at $x_+$; transport by $\tau$
+gives the local model at $x_-$. The action is locally linear,
+since it is free elsewhere.
+
+For the final obstruction, apply
+\cite[Theorem~7.11, p.~122]{hambletonpedersen} in its
+standard-subsphere formulation. The two-point set is a
+standard $S^0$ in $S^4$: an ambient homeomorphism can put
+any distinct pair at the poles. On that subsphere the action
+is $S(V)$ for the one-dimensional sign representation
+$V=\R_-$: $g$ is trivial and $\tau$ interchanges the two
+points. The action is free off this standard subsphere.
+The theorem requires at least two copies of $\R_-$ in $V$,
+whereas $V$ has only one. This contradiction disposes of
+the second case and proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{borel}
+A.~Borel, \emph{Seminar on Transformation Groups},
+Annals of Mathematics Studies, no.~46, Princeton University
+Press, Princeton, NJ, 1960; Ch.~XIII, pp.~173--184.
+
+\bibitem{dinkelbachleeb}
+J.~Dinkelbach and B.~Leeb,
+\emph{Equivariant Ricci flow with surgery and applications
+to finite group actions on geometric 3-manifolds},
+Geom. Topol. \textbf{13} (2009), no.~2, 1129--1173.
+
+\bibitem{hambletonpedersen}
+I.~Hambleton and E.~K. Pedersen,
+\emph{Bounded surgery and dihedral group actions on spheres},
+J. Amer. Math. Soc. \textbf{4} (1991), no.~1, 105--126.
+
+\bibitem{pardon}
+J.~Pardon, \emph{Smoothing finite group actions on
+three-manifolds}, Duke Math. J. \textbf{170} (2021),
+no.~6, 1043--1084.
+
+\bibitem{milnor}
+J.~Milnor, \emph{Groups which act on $S^n$ without fixed points},
+Amer. J. Math. \textbf{79} (1957), no.~3, 623--630.
+
+\bibitem{mani}
+P.~Mani, \emph{Automorphismen von polyedrischen Graphen},
+Math. Ann. \textbf{192} (1971), 279--303.
+\end{thebibliography}
+
+\end{document}
