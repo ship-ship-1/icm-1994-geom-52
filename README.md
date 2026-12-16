@@ -9,4 +9,10 @@ These two drafts present arguments for the exact dimension threshold in the Perl
 
 The two proofs are logically independent. Neither relies on computer enumeration. Each PDF is accompanied by its LaTeX source in `papers/`. To rebuild, run `pdflatex <filename>.tex` twice from that directory.
 
-To cite either draft, give the paper title, repository URL, and exact commit hash. The papers are licensed under [CC BY 4.0](LICENSE).
+To cite either draft, give the paper title, repository URL, and exact commit hash.
+
+## License
+
+All source code and verification scripts are licensed under the [MIT License](LICENSE). All manuscripts (including their LaTeX sources), proofs, notes, and documentation are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE-CC-BY-4.0).
+
+When reusing a manuscript, credit it using its title and the repository URL at the cited commit, and indicate whether changes were made.
